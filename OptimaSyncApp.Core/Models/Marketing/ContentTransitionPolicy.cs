@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace OptimaSyncApp.Core.Models.Marketing
 {
-    public class ContentTransitionPolicy
+    public static class ContentTransitionPolicy
     {
         public static bool CanTransition(
         ContentStatus current,

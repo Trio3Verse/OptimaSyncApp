@@ -19,9 +19,11 @@ namespace OptimaSyncApp
             builder.Services.AddAuthorization();
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddAuthorizationBuilder()
+         //only account based managment 
          .AddPolicy("AccountOnly", policy =>
              policy.RequireAuthenticatedUser()
                    .RequireClaim("token_type", "account"))
+         //all organization operations
          .AddPolicy("OrgContext", policy =>
              policy.RequireAuthenticatedUser()
                    .RequireClaim("token_type", "org")

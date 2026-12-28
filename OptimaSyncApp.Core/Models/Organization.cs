@@ -10,7 +10,6 @@ namespace OptimaSyncApp.Core.Models
     public interface ITenantEntity
     {
         public Guid OrganizationId { get; set; }
-
     }
     public class Organization
     {

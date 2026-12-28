@@ -20,6 +20,7 @@ namespace OptimaSyncApp.HostBuilders
             services.AddScoped<ICurrentOrganizationService, CurrentOrganizationService>();
             services.AddScoped<IOrganizationDataService, OrganizationDataService>();
             services.AddScoped<IMarketingPlanService, MarketingPlanService>();
+            services.AddScoped<IContentService, ContentService>();
             return services;
         }
     }

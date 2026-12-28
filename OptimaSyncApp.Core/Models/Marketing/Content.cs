@@ -13,16 +13,15 @@ namespace OptimaSyncApp.Core.Models.Marketing
     public class Content : BaseEntity, ITenantEntity
     {
         public Guid OrganizationId { get; set; }
-        [Required]
         public Guid MarketingPlanId { get; private set; }
-        [Required]
-        public MarketingPlan MarketingPlan { get; private set; }
-        public Guid ChannelId { get; private set; }
+        public MarketingPlan MarketingPlan { get; private set; } = null!;
+        public Guid? ChannelId { get; private set; }
+
         public string Title { get; private set; } = null!;
         public string Type { get; private set; } = null!;
         public string? Description { get; private set; }
-        public string? script { get; private set; }
-        public decimal? cost { get; private set; }
+        public string? Script { get; private set; }
+        public decimal? Cost { get; private set; }
 
         public string? CostConfirmedById { get; private set; }
         public OptimaUser? CostConfirmedBy { get; private set; }
@@ -38,95 +37,87 @@ namespace OptimaSyncApp.Core.Models.Marketing
         public OptimaUser? AssignedBy { get; private set; }
         public DateTime? ApprovedAt { get; private set; }
 
-        private Content() { }
+        // Computed: get-only, so EF does not map it to a column.
+        public bool IsCostConfirmed => CostConfirmedAt.HasValue;
 
-        public Content(
-            Guid organizationId,
-            Guid marketingPlanId,
-            Guid channelId,
-            string title,
-            string type,
-            string? description,
-            string? script,
-            decimal? cost,
-            string? assignedBy)
+        private Content(Guid marketingPlanId, Guid? channelId)
         {
-            OrganizationId = organizationId;
             MarketingPlanId = marketingPlanId;
             ChannelId = channelId;
-            AssignedById = assignedBy;
+        }
 
-            UpdateDetails(
-                title,
-                type,
-                description,
-                script,
-                cost
-                );
+        public Content(Guid marketingPlanId, Guid? channelId,
+                       string title, string type, string? description,
+                       string? script, decimal? cost, string? assignedById)
+        {
+            // OrganizationId = organizationId;
+            MarketingPlanId = marketingPlanId;
+            ChannelId = channelId;
+            AssignedById = assignedById;
 
+            UpdateDetails(title, type, description, script, cost);
             Status = ContentStatus.Draft;
         }
 
-        public void UpdateDetails(
-            string title,
-            string type,
-            string? description,
-            string? script,
-            decimal? cost)
+        public void UpdateDetails(string title, string type, string? description,
+                                  string? script, decimal? cost)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(title);
+            ArgumentException.ThrowIfNullOrWhiteSpace(type);
+            if (cost < 0) throw new ArgumentOutOfRangeException(nameof(cost));
+
+            // Rule: changing the cost after confirmation invalidates the confirmation.
+            if (IsCostConfirmed && Cost != cost)
+            {
+                CostConfirmedById = null;
+                CostConfirmedAt = null;
+            }
+
             Title = title;
             Type = type;
             Description = description;
-            this.script = script;
-            this.cost = cost;
-        }
-
-        public void ChangeStatus(
-                ContentStatus newStatus,
-                bool isAdmin,
-                string? actorUserId = null)
-        {
-            if (!ContentTransitionPolicy.CanTransition(
-                    Status,
-                    newStatus,
-                    isAdmin))
-            {
-                throw new InvalidOperationException(
-                    $"Transition from {Status} to {newStatus} is not allowed.");
-            }
-
-            if (newStatus == ContentStatus.Published)
-            {
-                if (string.IsNullOrWhiteSpace(actorUserId))
-                {
-                    throw new InvalidOperationException(
-                        "Publisher user ID is required.");
-                }
-
-                PublishedById = actorUserId;
-                PublishedAt = DateTime.UtcNow;
-            }
-
-            if (newStatus == ContentStatus.Approved)
-            {
-                ApprovedAt = DateTime.UtcNow;
-            }
-
-            Status = newStatus;
+            Script = script;
+            Cost = cost;
 
             MarkAsUpdated();
         }
 
+        public void ChangeStatus(ContentStatus newStatus, bool isAdmin, string? actorUserId = null)
+        {
+            if (!ContentTransitionPolicy.CanTransition(Status, newStatus, isAdmin))
+                throw new InvalidOperationException(
+                    $"Transition from {Status} to {newStatus} is not allowed.");
+
+            if (newStatus == ContentStatus.Published)
+            {
+                ArgumentException.ThrowIfNullOrWhiteSpace(actorUserId);
+                PublishedById = actorUserId;
+                PublishedAt = DateTime.UtcNow;
+            }
+            else if (Status == ContentStatus.Published)
+            {
+                // Rule: leaving Published clears the publish metadata.
+                PublishedById = null;
+                PublishedAt = null;
+            }
+
+            if (newStatus == ContentStatus.Approved)
+                ApprovedAt = DateTime.UtcNow;
+
+            Status = newStatus;
+            MarkAsUpdated();
+        }
 
         public void ConfirmCost(string actorUserId)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(actorUserId);
 
+            // Rule: a missing cost is confirmed as 0.
+            Cost ??= 0m;
+
             CostConfirmedById = actorUserId;
             CostConfirmedAt = DateTime.UtcNow;
-
             MarkAsUpdated();
         }
-
     }
 }
