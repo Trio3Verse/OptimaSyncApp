@@ -36,5 +36,7 @@ public class ContentConfiguration : IEntityTypeConfiguration<Content>
         builder.HasOne(c => c.PublishedBy).WithMany()
             .HasForeignKey(c => c.PublishedById).OnDelete(DeleteBehavior.Restrict);
 
+        builder.HasOne(c => c.Channel).WithMany().HasForeignKey(c => c.ChannelId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

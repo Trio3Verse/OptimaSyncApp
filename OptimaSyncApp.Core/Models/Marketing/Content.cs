@@ -1,6 +1,7 @@
 ﻿using OptimaSyncApp.Core.Common;
 using OptimaSyncApp.Core.Enums;
 using OptimaSyncApp.Core.Models.Authentication;
+using OptimaSyncApp.Core.Models.RefrenceData;
 
 namespace OptimaSyncApp.Core.Models.Marketing
 {
@@ -10,6 +11,7 @@ namespace OptimaSyncApp.Core.Models.Marketing
         public Guid MarketingPlanId { get; private set; }
         public MarketingPlan MarketingPlan { get; private set; } = null!;
         public Guid? ChannelId { get; private set; }
+        public Channel Channel {get; private  set;}
 
         public string Title { get; private set; } = null!;
         public string Type { get; private set; } = null!;

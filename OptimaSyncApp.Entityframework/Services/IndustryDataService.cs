@@ -49,7 +49,7 @@ namespace OptimaSyncApp.Entityframework.Services
             Industry? existedIndustry = await _dbContext.Set<Industry>().FirstOrDefaultAsync(x => x.Id == industry.Id);
             if (existedIndustry == null) throw new Exception("Industry is not found");
 
-            existedIndustry.MergWith(industry);
+            existedIndustry.MergeWith(industry);
             _dbContext.Set<Industry>().Update(existedIndustry);
             await _dbContext.SaveChangesAsync(ct);
             return existedIndustry;

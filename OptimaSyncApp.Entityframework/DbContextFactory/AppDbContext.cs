@@ -5,6 +5,7 @@ using OptimaSyncApp.Core.Extensions.OrganizationGuard;
 using OptimaSyncApp.Core.Models;
 using OptimaSyncApp.Core.Models.Authentication;
 using OptimaSyncApp.Core.Models.Marketing;
+using OptimaSyncApp.Core.Models.RefrenceData;
 using OptimaSyncApp.Core.Models.Sales;
 using System.Reflection;
 
@@ -30,6 +31,8 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
         //Sales
         public DbSet<City> Cities => Set<City>();
         public DbSet<Industry> Industries => Set<Industry>();
+        public DbSet<Channel> Channels => Set<Channel>();
+
         public DbSet<Client> Clients => Set<Client>();
         public DbSet<ConnectionModel> Connections => Set<ConnectionModel>();
         public DbSet<ProductModel> Products => Set<ProductModel>();

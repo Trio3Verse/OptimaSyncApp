@@ -52,7 +52,7 @@ namespace OptimaSyncApp.Entityframework.Services
             City? existedCity = await _dbContext.Set<City>().FirstOrDefaultAsync(x => x.Id == city.Id);
             if (existedCity == null)  throw new NotFoundException("City is not found");
            
-            existedCity.MergWith(city);
+            existedCity.MergeWith(city);
             _dbContext.Set<City>().Update(existedCity);
             await _dbContext.SaveChangesAsync();
             return existedCity;

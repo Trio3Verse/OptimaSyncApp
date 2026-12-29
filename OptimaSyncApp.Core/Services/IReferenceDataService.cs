@@ -8,11 +8,12 @@ using System.Threading.Tasks;
 namespace OptimaSyncApp.Core.Services
 {
     public interface IReferenceDataService<T>
+        where T : class, IReferenceDataEntity<T>
     {
         Task<T> CreateAsync(T entity, CancellationToken ct = default);
-        Task<T> UpdateAsync (T entity, CancellationToken ct = default);
-        Task<bool> DeleteAsync (Guid id, CancellationToken ct = default);
-        Task<IEnumerable<T>> GetAsync (CancellationToken ct = default);
+        Task<T> UpdateAsync(T entity, CancellationToken ct = default);
+        Task<bool> DeleteAsync(Guid id, CancellationToken ct = default);
+        Task<IEnumerable<T>> GetAsync(CancellationToken ct = default);
         Task<T> GetByIdAsync(Guid id, CancellationToken ct = default);
 
     }

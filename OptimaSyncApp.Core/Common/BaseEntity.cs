@@ -10,7 +10,7 @@ namespace OptimaSyncApp.Core.Common
     public abstract class BaseEntity
     {
         [Key]
-        public Guid Id { get; protected set; }
+        public Guid Id { get;  set; }
         public DateTime CreatedAt { get; protected set; }
         public DateTime UpdatedAt { get; protected set; }
 

@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using OptimaSyncApp.Core.Extensions.OrganizationGuard;
 using OptimaSyncApp.Core.Models;
+using OptimaSyncApp.Core.Models.RefrenceData;
 using OptimaSyncApp.Core.Services;
 using OptimaSyncApp.Core.Services.Marketing;
 using OptimaSyncApp.Entityframework.DbContextFactory;
@@ -20,8 +21,7 @@ namespace OptimaSyncApp.HostBuilders
             services.AddScoped<IOtpService, OtpService>();
             services.AddScoped<ICurrentOrganizationService, CurrentOrganizationService>();
             services.AddScoped<IOrganizationDataService, OrganizationDataService>();
-            services.AddScoped<IReferenceDataService<City>, CityDataService>();
-            services.AddScoped<IReferenceDataService<Industry>, IndustryDataService>();
+            services.AddScoped(typeof(IReferenceDataService<>), typeof(ReferenceDataService<>));
             services.AddScoped<IClientDataService, ClientDataService>();
             services.AddScoped<IConnectionDataService, ConnectionDataService>();
             services.AddScoped<IProductDataService, ProductDataService>();
