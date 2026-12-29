@@ -16,7 +16,13 @@ out/
 */obj/Debug/net8.0/*
 ## ASP.NET Scaffolding
 ScaffoldingReadMe.txt
-
+OptimaSyncApp.Core/obj/Debug/net9.0/OptimaSyncApp.Core.AssemblyInfo.cs
+OptimaSyncApp.Core/obj/Debug/net9.0/OptimaSyncApp.Core.AssemblyInfoInputs.cache
+OptimaSyncApp.Entityframework/obj/Debug/net9.0/OptimaSyncApp.Entityframework.AssemblyInfo.cs
+OptimaSyncApp.Entityframework/obj/Debug/net9.0/OptimaSyncApp.Entityframework.AssemblyInfoInputs.cache
+OptimaSyncApp.Entityframework/obj/Debug/net9.0/OptimaSyncApp.Entityframework.GeneratedMSBuildEditorConfig.editorconfig
+OptimaSyncApp/obj/Debug/net9.0/OptimaSyncApp.AssemblyInfo.cs
+OptimaSyncApp/obj/Debug/net9.0/OptimaSyncApp.AssemblyInfoInputs.cache
 ## Visual Studio Code workspace settings
 *.code-workspace
 
