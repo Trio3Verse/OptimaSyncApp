@@ -1,4 +1,4 @@
-﻿## Ignore Visual Studio temporary files, build results, and
+## Ignore Visual Studio temporary files, build results, and
 ## user-specific files
 .vscode/
 .vs/
@@ -11,10 +11,16 @@
 bin/
 obj/
 out/
+<<<<<<< HEAD
 obj/Debug/*
 obj/Debug/*
 
 
+=======
+*/obj/Debug/net8.0/*
+*/obj/Debug/net8.0/*
+*/obj/Debug/net8.0/*
+>>>>>>> df1017b875bf8a904a1583b9e1b2c3d1fc851fcc
 ## ASP.NET Scaffolding
 ScaffoldingReadMe.txt
 
@@ -22,10 +28,8 @@ ScaffoldingReadMe.txt
 *.code-workspace
 
 ## Configuration files
-appsettings.json
 appsettings.Development.json
-
-
+appsettings.json
 ## Rider IDE
 .idea/
 

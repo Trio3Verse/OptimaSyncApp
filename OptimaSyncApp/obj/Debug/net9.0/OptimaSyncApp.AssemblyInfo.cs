@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OptimaSyncApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0cf53d7922bad2139016af3a6e451516287482ed")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61ebf309d1b3f6ae96f0cb8f3a2a26750f6308cf")]
 [assembly: System.Reflection.AssemblyProductAttribute("OptimaSyncApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OptimaSyncApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
