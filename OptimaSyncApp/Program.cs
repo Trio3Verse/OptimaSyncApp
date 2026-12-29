@@ -1,18 +1,23 @@
 using Microsoft.EntityFrameworkCore;
 using OptimaSyncApp.Entityframework.DbContextFactory;
+using OptimaSyncApp.ExceptionHandling;
 using OptimaSyncApp.HostBuilders;
 using Scalar.AspNetCore;
-using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace OptimaSyncApp
 {
     public class Program
     {
-        public static async Task Main(string[] args)
+        public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            builder.Services.AddControllers();
+            builder.Services.AddControllers()
+                .AddJsonOptions(options =>
+                    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
             builder.Services.AddOpenApi();
+            builder.Services.AddProblemDetails();
+            builder.Services.AddExceptionHandler<DomainConflictExceptionHandler>();
             builder.Services.AddDataBaseSetup(builder.Configuration);
             builder.Services.AddCustomJwtAuth(builder.Configuration);
             builder.Services.AddSystemServices();
@@ -53,6 +58,7 @@ namespace OptimaSyncApp
                 app.MapOpenApi();
                 app.MapScalarApiReference();
             }
+            app.UseExceptionHandler();
             app.UseHttpsRedirection();
             app.UseAuthentication();
             app.UseAuthorization();

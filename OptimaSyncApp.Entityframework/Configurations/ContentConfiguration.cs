@@ -26,7 +26,6 @@ public class ContentConfiguration : IEntityTypeConfiguration<Content>
             .HasForeignKey(c => c.MarketingPlanId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // المستخدمون لا يُحذفون فعلياً، لذلك Restrict هو شبكة الأمان:
         // لو حاول أحد حذف مستخدم عنده محتوى، قاعدة البيانات ترفض.
         builder.HasOne(c => c.AssignedBy).WithMany()
             .HasForeignKey(c => c.AssignedById).OnDelete(DeleteBehavior.Restrict);

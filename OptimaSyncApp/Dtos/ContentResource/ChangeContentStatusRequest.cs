@@ -7,5 +7,5 @@ public record ChangeContentStatusRequest
 {
     [Required]
     [EnumDataType(typeof(ContentStatus), ErrorMessage = "Invalid Content status.")]
-    public ContentStatus Status { get; init; }
-};
+    public ContentStatus? Status { get; init; }
+}

@@ -1,12 +1,6 @@
 ﻿using OptimaSyncApp.Core.Common;
 using OptimaSyncApp.Core.Enums;
 using OptimaSyncApp.Core.Models.Authentication;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OptimaSyncApp.Core.Models.Marketing
 {
@@ -40,27 +34,34 @@ namespace OptimaSyncApp.Core.Models.Marketing
         // Computed: get-only, so EF does not map it to a column.
         public bool IsCostConfirmed => CostConfirmedAt.HasValue;
 
-        private Content(Guid marketingPlanId, Guid? channelId)
+        private Content()
         {
-            MarketingPlanId = marketingPlanId;
-            ChannelId = channelId;
         }
 
-        public Content(Guid marketingPlanId, Guid? channelId,
-                       string title, string type, string? description,
-                       string? script, decimal? cost, string? assignedById)
+        public Content(
+            Guid marketingPlanId,
+            Guid? channelId,
+            string title,
+            string type,
+            string? description,
+            string? script,
+            decimal? cost,
+            string? assignedById)
         {
-            // OrganizationId = organizationId;
             MarketingPlanId = marketingPlanId;
-            ChannelId = channelId;
             AssignedById = assignedById;
 
-            UpdateDetails(title, type, description, script, cost);
+            UpdateDetails(channelId, title, type, description, script, cost);
             Status = ContentStatus.Draft;
         }
 
-        public void UpdateDetails(string title, string type, string? description,
-                                  string? script, decimal? cost)
+        public void UpdateDetails(
+            Guid? channelId,
+            string title,
+            string type,
+            string? description,
+            string? script,
+            decimal? cost)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(title);
             ArgumentException.ThrowIfNullOrWhiteSpace(type);
@@ -73,6 +74,7 @@ namespace OptimaSyncApp.Core.Models.Marketing
                 CostConfirmedAt = null;
             }
 
+            ChannelId = channelId;
             Title = title;
             Type = type;
             Description = description;
@@ -85,7 +87,7 @@ namespace OptimaSyncApp.Core.Models.Marketing
         public void ChangeStatus(ContentStatus newStatus, bool isAdmin, string? actorUserId = null)
         {
             if (!ContentTransitionPolicy.CanTransition(Status, newStatus, isAdmin))
-                throw new InvalidOperationException(
+                throw new DomainConflictException(
                     $"Transition from {Status} to {newStatus} is not allowed.");
 
             if (newStatus == ContentStatus.Published)
@@ -102,7 +104,14 @@ namespace OptimaSyncApp.Core.Models.Marketing
             }
 
             if (newStatus == ContentStatus.Approved)
+            {
                 ApprovedAt = DateTime.UtcNow;
+            }
+            else if (newStatus != ContentStatus.Published)
+            {
+                // Rule: approval metadata is valid only for Approved or Published content.
+                ApprovedAt = null;
+            }
 
             Status = newStatus;
             MarkAsUpdated();

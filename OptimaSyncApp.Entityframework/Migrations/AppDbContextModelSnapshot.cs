@@ -238,8 +238,12 @@ namespace OptimaSyncApp.Entityframework.Migrations
                     b.Property<string>("AssignedById")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<Guid>("ChannelId")
+                    b.Property<Guid?>("ChannelId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("Cost")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime?>("CostConfirmedAt")
                         .HasColumnType("datetime2");
@@ -251,7 +255,8 @@ namespace OptimaSyncApp.Entityframework.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
 
                     b.Property<Guid>("MarketingPlanId")
                         .HasColumnType("uniqueidentifier");
@@ -265,25 +270,24 @@ namespace OptimaSyncApp.Entityframework.Migrations
                     b.Property<string>("PublishedById")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Script")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("Type")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<decimal?>("cost")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("script")
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -291,13 +295,17 @@ namespace OptimaSyncApp.Entityframework.Migrations
 
                     b.HasIndex("CostConfirmedById");
 
-                    b.HasIndex("MarketingPlanId");
-
                     b.HasIndex("OrganizationId");
 
                     b.HasIndex("PublishedById");
 
-                    b.ToTable("Contents");
+                    b.HasIndex("OrganizationId", "Status");
+
+                    b.HasIndex("MarketingPlanId", "ChannelId", "Title")
+                        .IsUnique()
+                        .HasFilter("[ChannelId] IS NOT NULL");
+
+                    b.ToTable("Contents", (string)null);
                 });
 
             modelBuilder.Entity("OptimaSyncApp.Core.Models.Marketing.MarketingPlan", b =>
@@ -505,11 +513,13 @@ namespace OptimaSyncApp.Entityframework.Migrations
                 {
                     b.HasOne("OptimaSyncApp.Core.Models.Authentication.OptimaUser", "AssignedBy")
                         .WithMany()
-                        .HasForeignKey("AssignedById");
+                        .HasForeignKey("AssignedById")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("OptimaSyncApp.Core.Models.Authentication.OptimaUser", "CostConfirmedBy")
                         .WithMany()
-                        .HasForeignKey("CostConfirmedById");
+                        .HasForeignKey("CostConfirmedById")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("OptimaSyncApp.Core.Models.Marketing.MarketingPlan", "MarketingPlan")
                         .WithMany("Contents")
@@ -519,7 +529,8 @@ namespace OptimaSyncApp.Entityframework.Migrations
 
                     b.HasOne("OptimaSyncApp.Core.Models.Authentication.OptimaUser", "PublishedBy")
                         .WithMany()
-                        .HasForeignKey("PublishedById");
+                        .HasForeignKey("PublishedById")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("AssignedBy");
 
