@@ -25,6 +25,7 @@ ScaffoldingReadMe.txt
 
 ## Configuration & secrets (راجعها حسب سياسة مشروعك)
 appsettings.Development.json
+appsettings.json
 secrets.json
 
 ## Logs
