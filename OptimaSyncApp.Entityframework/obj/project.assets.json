@@ -5869,23 +5869,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\dhuha\\.nuget\\packages\\": {},
+    "C:\\Users\\Eng - Yazan Ash\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\repo\\OptimaSyncApp\\OptimaSyncApp.Entityframework\\OptimaSyncApp.Entityframework.csproj",
+      "projectUniqueName": "D:\\Repo\\OptimaSyncApp\\OptimaSyncApp.Entityframework\\OptimaSyncApp.Entityframework.csproj",
       "projectName": "OptimaSyncApp.Entityframework",
-      "projectPath": "D:\\repo\\OptimaSyncApp\\OptimaSyncApp.Entityframework\\OptimaSyncApp.Entityframework.csproj",
-      "packagesPath": "C:\\Users\\dhuha\\.nuget\\packages\\",
-      "outputPath": "D:\\repo\\OptimaSyncApp\\OptimaSyncApp.Entityframework\\obj\\",
+      "projectPath": "D:\\Repo\\OptimaSyncApp\\OptimaSyncApp.Entityframework\\OptimaSyncApp.Entityframework.csproj",
+      "packagesPath": "C:\\Users\\Eng - Yazan Ash\\.nuget\\packages\\",
+      "outputPath": "D:\\Repo\\OptimaSyncApp\\OptimaSyncApp.Entityframework\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\dhuha\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Eng - Yazan Ash\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -5894,14 +5894,15 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "D:\\repo\\OptimaSyncApp\\OptimaSyncApp.Core\\OptimaSyncApp.Core.csproj": {
-              "projectPath": "D:\\repo\\OptimaSyncApp\\OptimaSyncApp.Core\\OptimaSyncApp.Core.csproj"
+            "D:\\Repo\\OptimaSyncApp\\OptimaSyncApp.Core\\OptimaSyncApp.Core.csproj": {
+              "projectPath": "D:\\Repo\\OptimaSyncApp\\OptimaSyncApp.Core\\OptimaSyncApp.Core.csproj"
             }
           }
         }
@@ -5979,7 +5980,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.321/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
