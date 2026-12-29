@@ -1,59 +1,45 @@
-## Ignore Visual Studio temporary files, build results, and
-## user-specific files
-.vscode/
+## Ignore Visual Studio / Rider / VS Code files
 .vs/
+.vscode/
+.idea/
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
-
-## Build results
-bin/
-obj/
-out/
-*/obj/Debug/net8.0/*
-*/obj/Debug/net8.0/*
-*/obj/Debug/net8.0/*
-## ASP.NET Scaffolding
-ScaffoldingReadMe.txt
-OptimaSyncApp.Core/obj/Debug/net9.0/OptimaSyncApp.Core.AssemblyInfo.cs
-OptimaSyncApp.Core/obj/Debug/net9.0/OptimaSyncApp.Core.AssemblyInfoInputs.cache
-OptimaSyncApp.Entityframework/obj/Debug/net9.0/OptimaSyncApp.Entityframework.AssemblyInfo.cs
-OptimaSyncApp.Entityframework/obj/Debug/net9.0/OptimaSyncApp.Entityframework.AssemblyInfoInputs.cache
-OptimaSyncApp.Entityframework/obj/Debug/net9.0/OptimaSyncApp.Entityframework.GeneratedMSBuildEditorConfig.editorconfig
-OptimaSyncApp/obj/Debug/net9.0/OptimaSyncApp.AssemblyInfo.cs
-OptimaSyncApp/obj/Debug/net9.0/OptimaSyncApp.AssemblyInfoInputs.cache
-## Visual Studio Code workspace settings
 *.code-workspace
 
-## Configuration files
+## .NET build results & caches
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+**/[Bb]in/
+**/[Oo]bj/
+**/[Oo]ut/
+*.cache
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+## Configuration & secrets (راجعها حسب سياسة مشروعك)
 appsettings.Development.json
-appsettings.json
-## Rider IDE
-.idea/
+secrets.json
 
 ## Logs
 *.log
 logs/
 
-## User secrets (if used)
-secrets.json
-
-## Node modules (if you're using Node.js for frontend assets)
+## Node modules
 node_modules/
-
-## Publish
-wwwroot/
 
 ## NuGet packages
 *.nupkg
 *.snupkg
 packages/
-project.lock.json
-project.fragment.lock.json
-artifacts/
 
-## Others
+## Databases & debug artifacts
 *.dbmdl
 *.bak
 *.sql
