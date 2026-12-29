@@ -8,7 +8,7 @@ namespace OptimaSyncApp
 {
     public class Program
     {
-        public static async Task Main(string[] args)
+        public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllers();
@@ -36,7 +36,7 @@ namespace OptimaSyncApp
                     var context = services.GetRequiredService<AppDbContext>();
                     if (context.Database.GetPendingMigrations().Any())
                     {
-                        context.Database.Migrate();
+                        context.Database.Migrate(); 
                     }
                 }
                 catch (Exception ex)
