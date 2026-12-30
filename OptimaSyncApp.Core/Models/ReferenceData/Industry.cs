@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OptimaSyncApp.Core.Models.Sales;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,18 +7,18 @@ using System.Threading.Tasks;
 
 namespace OptimaSyncApp.Core.Models
 {
-    public class City:ITenantEntity
+    public class Industry : ITenantEntity, IReferenceDataEntity<Industry>
     {
-        public Guid Id { get; set; } = Guid.NewGuid(); 
+        public Guid Id { get; set; } = Guid.NewGuid();
         public required string Name { get; set; }
         public string Color { get; set; } = string.Empty;
         public Guid OrganizationId { get; set; } = Guid.NewGuid();
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
-        public void MergWith(City newCity)
+        public void MergeWith(Industry newIndustry)
         {
-            Name = newCity.Name;
-            Color = newCity.Color;
+            Name = newIndustry.Name;
+            Color = newIndustry.Color;
         }
     }
 }

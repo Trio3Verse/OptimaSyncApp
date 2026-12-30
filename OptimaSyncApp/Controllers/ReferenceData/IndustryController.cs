@@ -1,12 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OptimaSyncApp.Core.Exceptions;
 using OptimaSyncApp.Core.Models;
 using OptimaSyncApp.Core.Services;
 using OptimaSyncApp.Dtos.IndustryResources;
 
-namespace OptimaSyncApp.Controllers
+namespace OptimaSyncApp.Controllers.RefrenceData
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -14,16 +13,14 @@ namespace OptimaSyncApp.Controllers
     public class IndustryController : ControllerBase
     {
         private readonly IReferenceDataService<Industry> _dataService;
-        private readonly ILogger _logger;
-        public IndustryController(IReferenceDataService<Industry> dataService, ILogger logger)
+        public IndustryController(IReferenceDataService<Industry> dataService)
         {
             _dataService = dataService;
-            _logger = logger;
         }
         [HttpGet]
-        public async Task<IActionResult> GetAllCities()
+        public async Task<IActionResult> GetAllIndustries(CancellationToken ct)
         {
-            IEnumerable<Industry> industries = await _dataService.GetAsync();
+            IEnumerable<Industry> industries = await _dataService.GetAsync(ct);
             var result = industries.Select(c => new IndustryResponse(c)).ToList();
             return Ok(result);
         }
@@ -42,37 +39,36 @@ namespace OptimaSyncApp.Controllers
             {
                 Industry industry = dto.ToModel();
                 industry.Id = id;
-                var updated = await _dataService.UpdateAsync(industry);
+                var updated = await _dataService.UpdateAsync(industry, ct);
                 return Ok(new IndustryResponse(updated));
             }
             catch (NotFoundException ex)
             {
                 return NotFound(ex.Message);
             }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Error:  {ex.Message} Inner : {ex.InnerException?.Message}");
-                return BadRequest();
-            }
-
-
         }
 
         [HttpDelete("{id:guid}")]
-
         public async Task<IActionResult> RemoveIndustry(Guid id, CancellationToken ct)
         {
-            var removed = await _dataService.DeleteAsync(id);
+            var removed = await _dataService.DeleteAsync(id, ct);
             if (!removed)
-                return BadRequest("Industry not found or cannot remove.");
+                return NotFound("Industry was not found.");
             return NoContent();
         }
-        [HttpGet("{id:guid}")]
 
+        [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetIndustryById(Guid id, CancellationToken ct)
         {
-            var industry = await _dataService.GetByIdAsync(id, ct);
-            return Ok(industry);
+            try
+            {
+                var industry = await _dataService.GetByIdAsync(id, ct);
+                return Ok(new IndustryResponse(industry));
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
     }
 

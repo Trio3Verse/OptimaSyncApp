@@ -4,3 +4,25 @@ GET {{OptimaSyncApp_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+# Controller: MarketingPlanController.Update
+@planId = 00000000-0000-0000-0000-000000000000
+PUT {{OptimaSyncApp_HostAddress}}/api/MarketingPlan/{{planId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "",
+  "startsAt": "2000-01-01T00:00:00Z",
+  "endAt": "2000-01-01T00:00:00Z",
+  "expectedBudget": 0,
+  "estimatedContentCount": 0,
+  "targetJson": ""
+}
+
+###
+# Controller: MarketingPlanController.GetAll
+GET {{OptimaSyncApp_HostAddress}}/api/MarketingPlan
+Accept: application/json
+
+###

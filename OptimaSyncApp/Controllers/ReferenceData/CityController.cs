@@ -1,15 +1,11 @@
-﻿using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OptimaSyncApp.Core.Exceptions;
 using OptimaSyncApp.Core.Models;
 using OptimaSyncApp.Core.Services;
 using OptimaSyncApp.Dtos.CityResources;
-using OptimaSyncApp.Dtos.OrganizationResources;
-using System.ComponentModel.DataAnnotations;
 
-namespace OptimaSyncApp.Controllers
+namespace OptimaSyncApp.Controllers.RefrenceData
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -17,16 +13,14 @@ namespace OptimaSyncApp.Controllers
     public class CityController : ControllerBase
     {
         private readonly IReferenceDataService<City> _dataService;
-        private readonly ILogger _logger;
-        public CityController(IReferenceDataService<City> dataService, ILogger logger)
+        public CityController(IReferenceDataService<City> dataService)
         {
             _dataService = dataService;
-            _logger = logger;
         }
         [HttpGet]
-        public async Task<IActionResult> GetAllCities()
+        public async Task<IActionResult> GetAllCities(CancellationToken ct)
         {
-            IEnumerable<City> cities = await _dataService.GetAsync();
+            IEnumerable<City> cities = await _dataService.GetAsync(ct);
             var result = cities.Select(c => new CityResponse(c)).ToList();
             return Ok(result);
         }
@@ -45,37 +39,36 @@ namespace OptimaSyncApp.Controllers
             {
                 City city = dto.ToModel();
                 city.Id = id;
-                var updated = await _dataService.UpdateAsync(city);
+                var updated = await _dataService.UpdateAsync(city, ct);
                 return Ok(new CityResponse(updated));
             }
-            catch(NotFoundException ex)
+            catch (NotFoundException ex)
             {
-                 return NotFound(ex.Message);
+                return NotFound(ex.Message);
             }
-            catch (Exception ex) 
-            {
-                _logger.LogError($"Error:  {ex.Message} Inner : {ex.InnerException?.Message}");
-                return BadRequest();
-            }
-       
-
         }
 
         [HttpDelete("{id:guid}")]
-
-        public async Task<IActionResult> RemoveCity(Guid id , CancellationToken ct)
+        public async Task<IActionResult> RemoveCity(Guid id, CancellationToken ct)
         {
-            var removed = await _dataService.DeleteAsync(id);
+            var removed = await _dataService.DeleteAsync(id, ct);
             if (!removed)
-                return BadRequest("City not found or cannot remove.");
+                return NotFound("City was not found.");
             return NoContent();
         }
-        [HttpGet("{id:guid}")]
 
-        public async Task<IActionResult> GetCityById(Guid id ,CancellationToken ct)
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetCityById(Guid id, CancellationToken ct)
         {
-            var city = await _dataService.GetByIdAsync(id, ct);
-            return Ok(city);
+            try
+            {
+                var city = await _dataService.GetByIdAsync(id, ct);
+                return Ok(new CityResponse(city));
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
     }
 }
